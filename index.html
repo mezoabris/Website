@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abris Mezo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #e4e4e7;
+            background: #09090b;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 40px;
+        }
+
+        header {
+            margin-bottom: 100px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid #27272a;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fafafa;
+            letter-spacing: -0.04em;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: #71717a;
+            margin-bottom: 32px;
+            font-weight: 400;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+        }
+
+        .intro {
+            font-size: 1.125rem;
+            color: #a1a1aa;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        h2 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 48px;
+            color: #71717a;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            transition: all 0.3s ease;
+        }
+
+        .project:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .project:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .project:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+        }
+
+        .project h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fafafa;
+            letter-spacing: -0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .project:hover h3 {
+            color: #d4d4d8;
+        }
+
+        .project p {
+            color: #a1a1aa;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .project ul {
+            margin-left: 0;
+            margin-bottom: 24px;
+            list-style: none;
+            color: #a1a1aa;
+        }
+
+        .project li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            padding-left: 24px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .project li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #52525b;
+            font-weight: bold;
+        }
+
+        .links {
+            margin-top: 24px;
+        }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0;
+            background: none;
+            color: #fafafa;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #3f3f46;
+        }
+
+        .links a:hover {
+            border-color: #fafafa;
+            transform: none;
+        }
+
+        a {
+            color: #fafafa;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #a1a1aa;
+        }
+
+        .tag {
+            display: inline-block;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            color: #71717a;
+            font-weight: 400;
+            border: 1px solid #27272a;
+            transition: all 0.2s ease;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+        }
+
+        .tag:hover {
+            border-color: #52525b;
+            color: #a1a1aa;
+            transform: none;
+        }
+
+        .tags {
+            margin-top: 24px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 12px;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .status-ongoing {
+            background: #422006;
+            color: #fbbf24;
+            border: 1px solid #78350f;
+        }
+
+        .project:hover .status-badge {
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 120px;
+            padding-top: 40px;
+            border-top: 1px solid #27272a;
+            color: #71717a;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.5s forwards;
+        }
+
+        strong {
+            color: #fafafa;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 100%;
+                padding: 80px 32px;
+            }
+
+            .projects-grid {
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 60px 24px;
+            }
+
+            header {
+                margin-bottom: 60px;
+                padding-bottom: 40px;
+            }
+
+            h2 {
+                margin-bottom: 32px;
+            }
+
+            .projects-grid {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .intro {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .project h3 {
+                font-size: 1.25rem;
+            }
+
+            .project p, .project li {
+                font-size: 0.9rem;
+            }
+
+            .tag {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Abris Mezo</h1>
+            <p class="subtitle">4th Semester Informatik Student</p>
+            <p class="intro">
+                I'm interested in finance, data science, and machine learning. I build data-driven systems
+                and backend applications, with a focus on clean code and quantitative problem-solving.
+            </p>
+        </header>
+
+        <section>
+            <h2>Projects</h2>
+
+            <div class="projects-grid">
+            <div class="project">
+                <h3>Bitcoin Trading Strategy with Neural Networks</h3>
+                <p>
+                    A complete quantitative trading pipeline exploring machine learning for cryptocurrency price prediction,
+                    from data ingestion to backtesting with realistic transaction costs.
+                </p>
+                <ul>
+                    <li>ETL pipeline ingesting data from Binance API</li>
+                    <li>Feature engineering: 16 technical indicators and microstructure features</li>
+                    <li>Attention-based neural network for price direction prediction (60% accuracy)</li>
+                    <li>Backtesting framework with position management, fees, and slippage modeling</li>
+                    <li>Model comparison: Neural Network vs XGBoost with probability calibration analysis</li>
+                </ul>
+                <p>
+                    <strong>Key finding:</strong> Despite 60% classification accuracy, the strategy was unprofitable
+                    after accounting for transaction costs—demonstrating that prediction accuracy ≠ trading profitability.
+                </p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Neural Networks</span>
+                    <span class="tag">XGBoost</span>
+                    <span class="tag">Backtesting</span>
+                    <span class="tag">Quantitative Finance</span>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/yourusername/bitcoin-trading">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3>Delta-Vega Approximation for Portfolio Risk</h3>
+                <p>
+                    Portfolio risk analysis using options Greeks and bootstrapped scenario analysis to calculate
+                    Value-at-Risk across multiple factor exposures.
+                </p>
+                <ul>
+                    <li>Computed portfolio sensitivity using Delta and Vega Greeks</li>
+                    <li>Analyzed 5000 bootstrapped market scenarios covering different regimes and tail events</li>
+                    <li>Calculated daily VaR across Equities, Rates, and Volatility factor buckets</li>
+                    <li>Identified data characteristics (weekends in returns, scenario count) to validate methodology</li>
+                </ul>
+                <p>
+                    Wrote a detailed correction analysis after discovering the data consisted of bootstrapped results
+                    rather than historical returns, requiring full scenario usage instead of rolling windows.
+                </p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Risk Management</span>
+                    <span class="tag">Options Greeks</span>
+                    <span class="tag">Monte Carlo</span>
+                    <span class="tag">Statistical Analysis</span>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/yourusername/delta-vega">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3>
+                    Remaining Useful Life Prediction
+                    <span class="status-badge status-ongoing">Ongoing</span>
+                </h3>
+                <p>
+                    Deep learning project for predicting turbofan engine failure using the NASA C-MAPSS dataset.
+                    Building LSTM-based models to forecast remaining useful life from multivariate time series sensor data.
+                </p>
+                <ul>
+                    <li>Processing 21 sensor measurements and 3 operational settings across multiple flight conditions</li>
+                    <li>Feature engineering with rolling statistics and degradation indicators</li>
+                    <li>Sequence modeling using LSTM networks for time series prediction</li>
+                    <li>Exploratory data analysis of engine lifecycle patterns and sensor correlations</li>
+                </ul>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">LSTM</span>
+                    <span class="tag">Time Series</span>
+                    <span class="tag">Predictive Maintenance</span>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3>REST API Server with Clean Architecture</h3>
+                <p>
+                    A Java-based REST API for media content management, built with emphasis on clean code principles
+                    and layered architecture design. Implements user authentication, content rating, and personalized recommendations.
+                </p>
+                <ul>
+                    <li>Layered architecture: Handlers → Service → Data Access → Database</li>
+                    <li>JWT-based authentication with secure password hashing</li>
+                    <li>PostgreSQL database with schema initialization and migrations</li>
+                    <li>RESTful API design with OpenAPI specification</li>
+                    <li>Dockerized deployment with health checks and automatic schema setup</li>
+                </ul>
+                <div class="tags">
+                    <span class="tag">Java 21</span>
+                    <span class="tag">REST API</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">Clean Architecture</span>
+                    <span class="tag">JWT</span>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/yourusername/media-api">View on GitHub</a>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Get in touch: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+        </footer>
+    </div>
+</body>
+</html>
