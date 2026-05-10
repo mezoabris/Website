@@ -37,25 +37,13 @@
         }
 
         @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         h1 {
@@ -106,21 +94,10 @@
             transition: all 0.3s ease;
         }
 
-        .project:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .project:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .project:nth-child(3) {
-            animation-delay: 0.3s;
-        }
-
-        .project:nth-child(4) {
-            animation-delay: 0.4s;
-        }
+        .project:nth-child(1) { animation-delay: 0.1s; }
+        .project:nth-child(2) { animation-delay: 0.2s; }
+        .project:nth-child(3) { animation-delay: 0.3s; }
+        .project:nth-child(4) { animation-delay: 0.4s; }
 
         .project:hover {
             transform: translateY(-4px);
@@ -188,7 +165,6 @@
 
         .links a:hover {
             border-color: #fafafa;
-            transform: none;
         }
 
         a {
@@ -219,34 +195,10 @@
         .tag:hover {
             border-color: #52525b;
             color: #a1a1aa;
-            transform: none;
         }
 
         .tags {
             margin-top: 24px;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 3px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-left: 12px;
-            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
-            transition: all 0.3s ease;
-        }
-
-        .status-ongoing {
-            background: #422006;
-            color: #fbbf24;
-            border: 1px solid #78350f;
-        }
-
-        .project:hover .status-badge {
-            transform: scale(1.05);
         }
 
         footer {
@@ -287,9 +239,7 @@
         }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
+            h1 { font-size: 2.5rem; }
 
             .container {
                 padding: 60px 24px;
@@ -300,39 +250,22 @@
                 padding-bottom: 40px;
             }
 
-            h2 {
-                margin-bottom: 32px;
-            }
+            h2 { margin-bottom: 32px; }
 
-            .projects-grid {
-                gap: 48px;
-            }
+            .projects-grid { gap: 48px; }
         }
 
         @media (max-width: 480px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .subtitle {
-                font-size: 1rem;
-            }
-
-            .intro {
-                font-size: 1rem;
-            }
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            .intro { font-size: 1rem; }
 
             .container {
                 padding: 40px 20px;
             }
 
-            .project h3 {
-                font-size: 1.25rem;
-            }
-
-            .project p, .project li {
-                font-size: 0.9rem;
-            }
+            .project h3 { font-size: 1.25rem; }
+            .project p, .project li { font-size: 0.9rem; }
 
             .tag {
                 font-size: 0.75rem;
@@ -356,110 +289,112 @@
             <h2>Projects</h2>
 
             <div class="projects-grid">
-            <div class="project">
-                <h3>Bitcoin Trading Strategy with Neural Networks</h3>
-                <p>
-                    A complete quantitative trading pipeline exploring machine learning for cryptocurrency price prediction,
-                    from data ingestion to backtesting with realistic transaction costs.
-                </p>
-                <ul>
-                    <li>ETL pipeline ingesting data from Binance API</li>
-                    <li>Feature engineering: 16 technical indicators and microstructure features</li>
-                    <li>Attention-based neural network for price direction prediction (60% accuracy)</li>
-                    <li>Backtesting framework with position management, fees, and slippage modeling</li>
-                    <li>Model comparison: Neural Network vs XGBoost with probability calibration analysis</li>
-                </ul>
-                <p>
-                    <strong>Key finding:</strong> Despite 60% classification accuracy, the strategy was unprofitable
-                    after accounting for transaction costs—demonstrating that prediction accuracy ≠ trading profitability.
-                </p>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Neural Networks</span>
-                    <span class="tag">XGBoost</span>
-                    <span class="tag">Backtesting</span>
-                    <span class="tag">Quantitative Finance</span>
+                <div class="project">
+                    <h3>Bitcoin Trading Strategy with Neural Networks</h3>
+                    <p>
+                        A complete quantitative trading pipeline exploring machine learning for cryptocurrency price prediction,
+                        from data ingestion to backtesting with realistic transaction costs.
+                    </p>
+                    <ul>
+                        <li>ETL pipeline ingesting data from Binance API</li>
+                        <li>Feature engineering: 16 technical indicators and microstructure features</li>
+                        <li>Attention-based neural network for price direction prediction (60% accuracy)</li>
+                        <li>Backtesting framework with position management, fees, and slippage modeling</li>
+                        <li>Model comparison: Neural Network vs XGBoost with probability calibration analysis</li>
+                    </ul>
+                    <p>
+                        <strong>Key finding:</strong> Despite 60% classification accuracy, the strategy was unprofitable
+                        after accounting for transaction costs—demonstrating that prediction accuracy ≠ trading profitability.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Neural Networks</span>
+                        <span class="tag">XGBoost</span>
+                        <span class="tag">Backtesting</span>
+                        <span class="tag">Quantitative Finance</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/mezoabris/CryptoAnalysis">View on GitHub</a>
+                    </div>
                 </div>
-                <div class="links">
-                    <a href="https://github.com/mezoabris/CryptoAnalysis">View on GitHub</a>
-                </div>
-            </div>
 
-            <div class="project">
-                <h3>Delta-Vega Approximation for Portfolio Risk</h3>
-                <p>
-                    Portfolio risk analysis using options Greeks and bootstrapped scenario analysis to calculate
-                    Value-at-Risk across multiple factor exposures.
-                </p>
-                <ul>
-                    <li>Computed portfolio sensitivity using Delta and Vega Greeks</li>
-                    <li>Analyzed 5000 bootstrapped market scenarios covering different regimes and tail events</li>
-                    <li>Calculated daily VaR across Equities, Rates, and Volatility factor buckets</li>
-                    <li>Identified data characteristics (weekends in returns, scenario count) to validate methodology</li>
-                </ul>
-                <p>
-                    Wrote a detailed correction analysis after discovering the data consisted of bootstrapped results
-                    rather than historical returns, requiring full scenario usage instead of rolling windows.
-                </p>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Risk Management</span>
-                    <span class="tag">Options Greeks</span>
-                    <span class="tag">Monte Carlo</span>
-                    <span class="tag">Statistical Analysis</span>
+                <div class="project">
+                    <h3>Delta-Vega Approximation for Portfolio Risk</h3>
+                    <p>
+                        Portfolio risk analysis using options Greeks and bootstrapped scenario analysis to calculate
+                        Value-at-Risk across multiple factor exposures.
+                    </p>
+                    <ul>
+                        <li>Computed portfolio sensitivity using Delta and Vega Greeks</li>
+                        <li>Analyzed 5000 bootstrapped market scenarios covering different regimes and tail events</li>
+                        <li>Calculated daily VaR across Equities, Rates, and Volatility factor buckets</li>
+                        <li>Identified data characteristics (weekends in returns, scenario count) to validate methodology</li>
+                    </ul>
+                    <p>
+                        Wrote a detailed correction analysis after discovering the data consisted of bootstrapped results
+                        rather than historical returns, requiring full scenario usage instead of rolling windows.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Risk Management</span>
+                        <span class="tag">Options Greeks</span>
+                        <span class="tag">Monte Carlo</span>
+                        <span class="tag">Statistical Analysis</span>
+                    </div>
                 </div>
-                
-            </div>
 
-            <div class="project">
-                <h3>
-                    Remaining Useful Life Prediction
-                    <span class="status-badge status-ongoing">Ongoing</span>
-                </h3>
-                <p>
-                    Deep learning project for predicting turbofan engine failure using the NASA C-MAPSS dataset.
-                    Building LSTM-based models to forecast remaining useful life from multivariate time series sensor data.
-                </p>
-                <ul>
-                    <li>Processing 21 sensor measurements and 3 operational settings across multiple flight conditions</li>
-                    <li>Feature engineering with rolling statistics and degradation indicators</li>
-                    <li>Sequence modeling using LSTM networks for time series prediction</li>
-                    <li>Exploratory data analysis of engine lifecycle patterns and sensor correlations</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">TensorFlow</span>
-                    <span class="tag">LSTM</span>
-                    <span class="tag">Time Series</span>
-                    <span class="tag">Predictive Maintenance</span>
+                <div class="project">
+                    <h3>Remaining Useful Life Prediction</h3>
+                    <p>
+                        End-to-end supervised deep learning pipeline predicting how many operational cycles a turbofan engine
+                        has left before failure, using the NASA C-MAPSS benchmark dataset across all four sub-datasets of
+                        increasing complexity (1–6 operating conditions, 1–2 fault modes).
+                    </p>
+                    <ul>
+                        <li>Stacked LSTM (128 → 64 units) with sliding-window sequences of 30 cycles; trained independently on FD001–FD004</li>
+                        <li>Preprocessing: piecewise-linear RUL capping, KMeans operating-condition clustering, and per-cluster MinMax normalisation to neutralise condition-switch artefacts</li>
+                        <li>Feature engineering expanding 21 raw sensors to 100+ features: rolling statistics (windows 5 and 10), lag features, and per-sensor degradation trends</li>
+                        <li>EDA-driven removal of 7 zero-variance sensors identified automatically via variance thresholding</li>
+                        <li>Achieved RMSE of ~15.9 cycles on FD001 (single condition) and ~24.8 cycles on FD002 (six conditions) — within the range reported in the original NASA benchmark paper</li>
+                    </ul>
+                    <p>
+                        <strong>Key finding:</strong> Per-cluster normalisation was essential — without it, operating-condition
+                        switches appeared as degradation events and the model degenerated to predicting a constant mean RUL.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">LSTM</span>
+                        <span class="tag">Time Series</span>
+                        <span class="tag">Predictive Maintenance</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="project">
-                <h3>REST API Server with Clean Architecture</h3>
-                <p>
-                    A Java-based REST API for media content management, built with emphasis on clean code principles
-                    and layered architecture design. Implements user authentication, content rating, and personalized recommendations.
-                </p>
-                <ul>
-                    <li>Layered architecture: Handlers → Service → Data Access → Database</li>
-                    <li>JWT-based authentication with secure password hashing</li>
-                    <li>PostgreSQL database with schema initialization and migrations</li>
-                    <li>RESTful API design with OpenAPI specification</li>
-                    <li>Dockerized deployment with health checks and automatic schema setup</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag">Java 21</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Clean Architecture</span>
-                    <span class="tag">JWT</span>
+                <div class="project">
+                    <h3>REST API Server with Clean Architecture</h3>
+                    <p>
+                        A Java-based REST API for media content management, built with emphasis on clean code principles
+                        and layered architecture design. Implements user authentication, content rating, and personalized recommendations.
+                    </p>
+                    <ul>
+                        <li>Layered architecture: Handlers → Service → Data Access → Database</li>
+                        <li>JWT-based authentication with secure password hashing</li>
+                        <li>PostgreSQL database with schema initialization and migrations</li>
+                        <li>RESTful API design with OpenAPI specification</li>
+                        <li>Dockerized deployment with health checks and automatic schema setup</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Java 21</span>
+                        <span class="tag">REST API</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">JWT</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/mezoabris/SemesterProjekt">View on GitHub</a>
+                    </div>
                 </div>
-                <div class="links">
-                    <a href="https://github.com/mezoabris/SemesterProjekt">View on GitHub</a>
-                </div>
-            </div>
             </div>
         </section>
 
