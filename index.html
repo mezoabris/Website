@@ -98,6 +98,7 @@
         .project:nth-child(2) { animation-delay: 0.2s; }
         .project:nth-child(3) { animation-delay: 0.3s; }
         .project:nth-child(4) { animation-delay: 0.4s; }
+        .project:nth-child(5) { animation-delay: 0.5s; }
 
         .project:hover {
             transform: translateY(-4px);
@@ -289,6 +290,40 @@
             <h2>Projects</h2>
 
             <div class="projects-grid">
+                <div class="project">
+                    <h3>Nested Monte Carlo Options Backtesting Framework</h3>
+                    <p>
+                        A two-layer Bayesian Monte Carlo simulation framework designed to stress-test algorithmic
+                        options strategies across distinct volatility regimes while accounting for parameter uncertainty
+                        and sample-size neglect.
+                    </p>
+                    <ul>
+                        <li>4-regime classification (Low, Medium, High Vol, Crisis) via 21-day realized volatility, strictly lagged by 1 day to eliminate lookahead bias</li>
+                        <li>Layer 1 (Bayesian Parameter Uncertainty): Dirichlet transition matrix resampling with Laplace smoothing and Normal-Inverse-Gamma (NIG) conjugate updating</li>
+                        <li>Layer 2 (Conditional Path Simulation): Simulates daily Markov state transitions and compounding price trajectories over 252-day horizons</li>
+                        <li>Synthetic option pricing: Dynamically prices rolling 30-DTE ATM options via Black-Scholes, calibrated with empirical regime-specific IV and spreads</li>
+                        <li>Trading strategies implemented: Protective Put baseline, dynamic Delta-Hedged Put (gamma scalping vs. theta decay), and Delta-Hedged Straddle</li>
+                        <li>Distributional risk metrics: Evaluates full distributions of annualized Sharpe ratio, Maximum Drawdown, and 95% CVaR across thousands of paths</li>
+                    </ul>
+                    <p>
+                        <strong>Key finding:</strong> Single-path historical backtests (N = 1) drastically overestimate edge and understate tail risk—the realized 2020 historical Sharpe of 1.15 dropped to a Monte Carlo median of 0.62, while simulated 95th percentile drawdowns reached 28.9% (vs. 12.4% historically).
+                    </p>
+                    <p>
+                        <strong>Future work:</strong> While the core objective was to overcome sample-size neglect, the current framework still relies on a single empirical sample for volatility bucket calibration and a single set of prior distribution starting points before Bayesian updating. Further work involves testing varied prior starting points and sensitivity across alternative regime boundaries to evaluate how baseline parameters impact strategy returns.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Quantitative Finance</span>
+                        <span class="tag">Monte Carlo</span>
+                        <span class="tag">Options Pricing</span>
+                        <span class="tag">Bayesian Statistics</span>
+                        <span class="tag">Risk Management</span>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/mezoabris/MonteCarlo_Backtester" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </div>
+                </div>
+
                 <div class="project">
                     <h3>Bitcoin Trading Strategy with Neural Networks</h3>
                     <p>
